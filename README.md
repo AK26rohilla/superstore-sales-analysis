@@ -2,7 +2,7 @@
 
 An end-to-end data analytics project that explores a retail sales dataset to find what drives sales and where demand is weakest. The project follows the full analyst workflow: business questions, data cleaning, SQL analysis, a Power BI dashboard, and written recommendations.
 
-> Status: data cleaning and SQL analysis are complete. The Power BI dashboard is in progress.
+> Status: complete. Data cleaning, SQL analysis, the Power BI dashboard, findings and recommendations are all finished.
 
 ## Business problem
 
@@ -22,7 +22,7 @@ Which products, regions, and customer segments drive sales, and where is demand 
 |---|---|
 | WPS Office | Exploring and cleaning the data |
 | MySQL | Storing the data and answering questions with SQL |
-| Power BI | Building the dashboard |
+| Power BI | Building the dashboard (DAX measures, slicers, charts) |
 | GitHub | Version control and documentation |
 
 ## Business questions
@@ -66,8 +66,20 @@ The full log is in [`cleaning_log.md`](cleaning_log.md).
 - [x] Data exploration and cleaning
 - [x] Load data into MySQL
 - [x] SQL analysis
-- [ ] Power BI dashboard
-- [ ] Findings and recommendations
+- [x] Power BI dashboard
+- [x] Findings and recommendations
+
+## Dashboard
+
+![Superstore Sales Dashboard](images/dashboard.png)
+
+The dashboard has three KPI cards (total sales 2.26M, 4,922 orders, average order value 459.48), slicers for region and category, and charts for sales by category, region, and month by year, plus the top 10 products. The Power BI file is in the [`dashboard`](dashboard) folder.
+
+What the dashboard shows:
+- Sales grew every year after 2016: about 31% in 2017 and about 20% in 2018.
+- West is the top region and Technology is the top category.
+- A small number of products, mostly copiers, binding machines and printers, bring in a large share of sales.
+- Sales tend to be higher in the autumn months.
 
 ## Key findings
 
@@ -83,13 +95,14 @@ The dataset has no profit column, so these findings are about sales, not profit.
 8. Most orders ship in 3 to 5 days. The average is about 4 days. About 60% of orders ship in the normal range, 22% ship fast (0 to 2 days) and 18% ship slowly (6 or more days). Standard Class is used in about 60% of orders.
 9. Almost every customer comes back. 780 of 793 customers (98.4%) placed more than one order, though the data covers four years, so this measure is generous.
 
-## Dashboard
-
-A Power BI dashboard with total sales, number of orders, average order value, and charts by region, category and month. Screenshot coming soon.
-
 ## Recommendations
 
-To be added after the dashboard is complete.
+1. Protect and grow the strongest areas. California, New York, the West region, Technology and Phones bring in the most sales, so keep stock levels high and focus promotions there.
+2. Focus on large orders. About 12% of orders bring about 64% of sales, so offer account support, bundles and loyalty deals to customers who place large orders, especially for copiers, binding machines and printers.
+3. Plan for busy months. Sales spike in some months and drop after them, so plan inventory and staffing ahead of the peaks, especially in the autumn months.
+4. Review the weakest states before investing. North Dakota, West Virginia and Maine sell very little. Test a small, low-cost campaign before spending more, or serve them through cheaper channels.
+5. Look into slow shipping. About 18% of orders take 6 or more days. Find out why, starting with Standard Class, which carries about 60% of orders.
+6. Add profit and discount data. This analysis shows sales only. Adding profit would show which products and regions actually make money.
 
 ## Repository contents
 
@@ -97,12 +110,12 @@ To be added after the dashboard is complete.
 |---|---|
 | `README.md` | Project overview |
 | `cleaning_log.md` | Data cleaning steps and results |
-| `superstore_clean.csv` | Cleaned dataset |
 | `train.csv` | Original dataset |
+| `superstore_clean.csv` | Cleaned dataset |
 | `sql/01_create_table_and_load.sql` | Creates the table, loads the data, and converts dates |
 | `sql/02_exploration_and_analysis.sql` | Exploration and business question queries |
-
-The Power BI dashboard file and screenshots will be added next.
+| `dashboard/superstore_dashboard.pbix` | Power BI dashboard file |
+| `images/dashboard.png` | Dashboard screenshot |
 
 ## Author
 
